@@ -2,34 +2,6 @@ import json
 import zipfile
 import io
 import hashlib
-import struct
-import math
-
-def make_wav(frequency_sequence, duration=0.5, sample_rate=11025):
-    num_samples = int(sample_rate * duration)
-    data = bytearray()
-    
-    for i in range(num_samples):
-        t = i / sample_rate
-        # Find active frequency
-        freq = 0
-        for f, start, end in frequency_sequence:
-            if start <= t < end:
-                freq = f
-                break
-        if freq > 0:
-            # Simple sine wave with decay
-            val = int(127 + 100 * math.sin(2 * math.pi * freq * t) * (1.0 - t/duration))
-        else:
-            val = 127
-        data.append(val)
-        
-    # Build WAV header (8-bit mono PCM)
-    header = bytearray(44)
-    struct.pack_into('<4sI4s4sIHHIIHH4sI', header, 0,
-                     b'RIFF', 36 + len(data), b'WAVE', b'fmt ', 16,
-                     1, 1, sample_rate, sample_rate, 1, 8, b'data', len(data))
-    return header + data
 
 def generate_sb3():
     # 1. Create Stage costume (light blue SVG background)
@@ -65,22 +37,12 @@ def generate_sb3():
     panda_asset_id = hashlib.md5(panda_svg.encode('utf-8')).hexdigest()
     panda_md5 = f"{panda_asset_id}.svg"
 
-    # 3. Create Sounds
-    onay_wav = make_wav([(523.25, 0, 0.15), (659.25, 0.15, 0.45)], duration=0.45)
-    onay_asset_id = hashlib.md5(onay_wav).hexdigest()
-    onay_md5 = f"{onay_asset_id}.wav"
-
-    hata_wav = make_wav([(130.0, 0, 0.35)], duration=0.35)
-    hata_asset_id = hashlib.md5(hata_wav).hexdigest()
-    hata_md5 = f"{hata_asset_id}.wav"
-
-    # 4. Create project.json
+    # 3. Create project.json
     project_data = {
         "targets": [
             {
                 "isStage": True,
                 "name": "Stage",
-                # MOVE ALL VARIABLES TO STAGE (GLOBAL VARIABLES)
                 "variables": {
                     "var_kenarA": ["kenarA", 5],
                     "var_kenarB": ["kenarB", 4],
@@ -118,7 +80,7 @@ def generate_sb3():
             {
                 "isStage": False,
                 "name": "Panda",
-                "variables": {}, # EMPTY IN SPRITE TARGET
+                "variables": {},
                 "lists": {},
                 "broadcasts": {},
                 "blocks": {
@@ -682,7 +644,7 @@ def generate_sb3():
                         "next": "pen_size_4",
                         "parent": "if_else_check",
                         "inputs": {
-                            "COLOR": [1, [9, 4278255360]] # green
+                            "COLOR": [1, [9, "#00ff00"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1136,7 +1098,7 @@ def generate_sb3():
                     },
                     "point_90_succ": {
                         "opcode": "motion_pointindirection",
-                        "next": "play_sound_onay",
+                        "next": "say_yes", # Skip sound block
                         "parent": "go_to_home_succ",
                         "inputs": {
                             "DIRECTION": [1, [10, "90"]]
@@ -1145,32 +1107,10 @@ def generate_sb3():
                         "shadow": False,
                         "topLevel": False
                     },
-                    "play_sound_onay": {
-                        "opcode": "sound_play",
-                        "next": "say_yes",
-                        "parent": "point_90_succ",
-                        "inputs": {
-                            "SOUND_MENU": [1, "menu_onay"]
-                        },
-                        "fields": {},
-                        "shadow": False,
-                        "topLevel": False
-                    },
-                    "menu_onay": {
-                        "opcode": "sound_menu",
-                        "next": None,
-                        "parent": "play_sound_onay",
-                        "inputs": {},
-                        "fields": {
-                            "SOUND_MENU": ["onay", None]
-                        },
-                        "shadow": True,
-                        "topLevel": False
-                    },
                     "say_yes": {
                         "opcode": "looks_sayforsecs",
                         "next": None,
-                        "parent": "play_sound_onay",
+                        "parent": "point_90_succ",
                         "inputs": {
                             "MESSAGE": [1, [10, "Üçgen oluştu!"]],
                             "SECS": [1, [10, "2"]]
@@ -1186,7 +1126,7 @@ def generate_sb3():
                         "next": "pen_size_4_fail",
                         "parent": "if_else_check",
                         "inputs": {
-                            "COLOR": [1, [9, 4294901760]] # red
+                            "COLOR": [1, [9, "#ff0000"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1330,7 +1270,7 @@ def generate_sb3():
                         "next": "pen_down_left",
                         "parent": "turn_left_20",
                         "inputs": {
-                            "COLOR": [1, [9, 4294944000]] # orange
+                            "COLOR": [1, [9, "#ffa500"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1570,7 +1510,7 @@ def generate_sb3():
                         "topLevel": False
                     },
                     
-                    # Go home and play sound
+                    # Go home
                     "go_to_home_fail": {
                         "opcode": "motion_gotoxy",
                         "next": "point_90_home_fail",
@@ -1585,7 +1525,7 @@ def generate_sb3():
                     },
                     "point_90_home_fail": {
                         "opcode": "motion_pointindirection",
-                        "next": "play_sound_hata",
+                        "next": "say_no", # Skip sound block
                         "parent": "go_to_home_fail",
                         "inputs": {
                             "DIRECTION": [1, [10, "90"]]
@@ -1594,32 +1534,10 @@ def generate_sb3():
                         "shadow": False,
                         "topLevel": False
                     },
-                    "play_sound_hata": {
-                        "opcode": "sound_play",
-                        "next": "say_no",
-                        "parent": "point_90_home_fail",
-                        "inputs": {
-                            "SOUND_MENU": [1, "menu_hata"]
-                        },
-                        "fields": {},
-                        "shadow": False,
-                        "topLevel": False
-                    },
-                    "menu_hata": {
-                        "opcode": "sound_menu",
-                        "next": None,
-                        "parent": "play_sound_hata",
-                        "inputs": {},
-                        "fields": {
-                            "SOUND_MENU": ["hata", None]
-                        },
-                        "shadow": True,
-                        "topLevel": False
-                    },
                     "say_no": {
                         "opcode": "looks_sayforsecs",
                         "next": None,
-                        "parent": "play_sound_hata",
+                        "parent": "point_90_home_fail",
                         "inputs": {
                             "MESSAGE": [1, [10, "Üçgen oluşmaz! Sayıları değiştir."]],
                             "SECS": [1, [10, "2"]]
@@ -1839,26 +1757,7 @@ def generate_sb3():
                         "rotationCenterY": 55
                     }
                 ],
-                "sounds": [
-                    {
-                        "name": "onay",
-                        "assetId": onay_asset_id,
-                        "dataFormat": "wav",
-                        "format": "",
-                        "rate": 11025,
-                        "sampleCount": len(onay_wav) - 44,
-                        "md5ext": onay_md5
-                    },
-                    {
-                        "name": "hata",
-                        "assetId": hata_asset_id,
-                        "dataFormat": "wav",
-                        "format": "",
-                        "rate": 11025,
-                        "sampleCount": len(hata_wav) - 44,
-                        "md5ext": hata_md5
-                    }
-                ],
+                "sounds": [], # NO CUSTOM SOUNDS IN SB3
                 "volume": 100,
                 "layerOrder": 1,
                 "visible": True,
@@ -1938,19 +1837,16 @@ def generate_sb3():
     sb3_buffer = io.BytesIO()
     with zipfile.ZipFile(sb3_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
         # Write project.json
-        zf.writestr('project.json', json.dumps(project_data, indent=2, ensure_ascii=False))
+        zf.writestr('project.json', json.dumps(project_data, indent=2, ensure_ascii=False).encode('utf-8'))
         # Write stage costume
-        zf.writestr(stage_md5, stage_svg)
+        zf.writestr(stage_md5, stage_svg.encode('utf-8'))
         # Write panda costume
-        zf.writestr(panda_md5, panda_svg)
-        # Write sounds
-        zf.writestr(onay_md5, onay_wav)
-        zf.writestr(hata_md5, hata_wav)
+        zf.writestr(panda_md5, panda_svg.encode('utf-8'))
     
     # Save file to disk
     with open('triangle_simulation.sb3', 'wb') as f:
         f.write(sb3_buffer.getvalue())
-    print("Successfully generated triangle_simulation.sb3 with global variables in Stage target!")
+    print("Successfully generated triangle_simulation.sb3 without custom WAV files!")
 
 if __name__ == "__main__":
     generate_sb3()
