@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mBlock Üçgen Eşitsizliği Simülasyonu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo-section">
+      <h1>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #60a5fa;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        mBlock Simülatörü
+      </h1>
+      <p>Üçgen Eşitsizliği Algoritma Simülasyonu</p>
+    </div>
+    <div class="header-actions">
+      <a href="triangle_simulation.sb3" download class="btn btn-primary" id="downloadBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        mBlock Dosyasını İndir (.sb3)
+      </a>
+      <a href="https://ide.mblock.cc/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        mBlock Editörünü Aç
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="main-container">
+    
+    <!-- Left Column: Visual Blocks -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+          mBlock Kod Blokları (Panda Kuklası)
+        </span>
+        <div class="workspace-tabs">
+          <button class="tab active" onclick="switchBlockTab('main')">Ana Akış</button>
+          <button class="tab" onclick="switchBlockTab('function')">Bloklarım (Fonksiyon)</button>
+        </div>
+      </div>
+      
+      <div class="panel-body" style="background-color: #181d28; position: relative;">
+        <!-- Tab 1: Main Script -->
+        <div id="tab-content-main" class="blocks-container">
+          <!-- When Green Flag Clicked -->
+          <div class="block event-block">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 2px;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            tıklandığında
+          </div>
+          
+          <div class="block-stack">
+            <!-- Set variable A -->
+            <div class="block variable-block">
+              <span class="block-input-var">kenarA</span> değişkenini 
+              <span class="block-input-val">5</span> yap
+            </div>
+            
+            <!-- Set variable B -->
+            <div class="block variable-block" style="margin-top: -2px;">
+              <span class="block-input-var">kenarB</span> değişkenini 
+              <span class="block-input-val">4</span> yap
+            </div>
+            
+            <!-- Set variable C -->
+            <div class="block variable-block" style="margin-top: -2px;">
+              <span class="block-input-var">kenarC</span> değişkenini 
+              <span class="block-input-val">3</span> yap
+            </div>
+            
+            <!-- Forever loop -->
+            <div class="c-block" style="margin-top: -2px;">
+              <div class="c-block-header">
+                sürekli tekrarla
+              </div>
+              <div class="c-block-body">
+                <!-- Ask and wait -->
+                <div class="block sensing-block">
+                  <span class="block-input-val" style="color:#0055ff; background: white; padding: 0.15rem 0.4rem;">"Hangi kenarı değiştirmek istersin? (A, B, C)"</span> diye sor ve bekle
+                </div>
+                
+                <!-- IF answer == A -->
+                <div class="c-block" style="background-color: var(--block-control);">
+                  <div class="c-block-header">
+                    eğer 
+                    <span class="block-inner-operator">
+                      <span class="block-input-var" style="background:var(--block-sensing);">yanıt</span> = 
+                      <span class="block-input-val">A</span>
+                    </span> ise
+                  </div>
+                  <div class="c-block-body">
+                    <div class="block sensing-block">
+                      <span class="block-input-val" style="color:#0055ff; background: white; padding: 0.15rem 0.4rem;">"Kaç eklemek istersin?"</span> diye sor ve bekle
+                    </div>
+                    <div class="block variable-block">
+                      <span class="block-input-var">kenarA</span> değişkenini 
+                      <span class="block-input-var" style="background:var(--block-sensing); border-radius:10px;">yanıt</span> kadar değiştir
+                    </div>
+                  </div>
+                </div>
+
+                <!-- IF answer == B -->
+                <div class="c-block" style="background-color: var(--block-control); margin-top: 4px;">
+                  <div class="c-block-header">
+                    eğer 
+                    <span class="block-inner-operator">
+                      <span class="block-input-var" style="background:var(--block-sensing);">yanıt</span> = 
+                      <span class="block-input-val">B</span>
+                    </span> ise
+                  </div>
+                  <div class="c-block-body">
+                    <div class="block sensing-block">
+                      <span class="block-input-val" style="color:#0055ff; background: white; padding: 0.15rem 0.4rem;">"Kaç eklemek istersin?"</span> diye sor ve bekle
+                    </div>
+                    <div class="block variable-block">
+                      <span class="block-input-var">kenarB</span> değişkenini 
+                      <span class="block-input-var" style="background:var(--block-sensing); border-radius:10px;">yanıt</span> kadar değiştir
+                    </div>
+                  </div>
+                </div>
+
+                <!-- IF answer == C -->
+                <div class="c-block" style="background-color: var(--block-control); margin-top: 4px;">
+                  <div class="c-block-header">
+                    eğer 
+                    <span class="block-inner-operator">
+                      <span class="block-input-var" style="background:var(--block-sensing);">yanıt</span> = 
+                      <span class="block-input-val">C</span>
+                    </span> ise
+                  </div>
+                  <div class="c-block-body">
+                    <div class="block sensing-block">
+                      <span class="block-input-val" style="color:#0055ff; background: white; padding: 0.15rem 0.4rem;">"Kaç eklemek istersin?"</span> diye sor ve bekle
+                    </div>
+                    <div class="block variable-block">
+                      <span class="block-input-var">kenarC</span> değişkenini 
+                      <span class="block-input-var" style="background:var(--block-sensing); border-radius:10px;">yanıt</span> kadar değiştir
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Call Üçgen_Kontrol -->
+                <div class="block custom-block" style="margin-top: 4px;">
+                  Üçgen_Kontrol
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Function/Procedure Script -->
+        <div id="tab-content-function" class="blocks-container" style="display: none;">
+          <!-- Define Üçgen_Kontrol -->
+          <div class="block custom-block" style="border-radius: 12px 12px 4px 4px; padding: 0.6rem 0.8rem;">
+            tanımla <span style="background: rgba(0,0,0,0.15); padding: 0.2rem 0.4rem; border-radius: 4px;">Üçgen_Kontrol</span>
+          </div>
+          
+          <div class="block-stack">
+            <!-- If-Else Check -->
+            <div class="c-block" style="background-color: var(--block-control); width: 100%;">
+              <div class="c-block-header" style="flex-wrap: wrap; line-height: 2;">
+                eğer 
+                <span class="block-inner-operator" style="background-color: var(--block-operator); padding: 0.2rem 0.5rem; margin: 0.2rem 0;">
+                  <!-- Condition 1 & Condition 2 -->
+                  <span class="block-inner-operator" style="background: rgba(0,0,0,0.1); border: 1px dashed rgba(255,255,255,0.2);">
+                    <span class="block-inner-operator">
+                      (<span class="block-input-var">kenarA</span> + <span class="block-input-var">kenarB</span>) &gt; <span class="block-input-var">kenarC</span>
+                    </span>
+                    ve
+                    <span class="block-inner-operator">
+                      (<span class="block-input-var">kenarA</span> + <span class="block-input-var">kenarC</span>) &gt; <span class="block-input-var">kenarB</span>
+                    </span>
+                  </span>
+                  ve
+                  <!-- Condition 3 -->
+                  <span class="block-inner-operator">
+                    (<span class="block-input-var">kenarB</span> + <span class="block-input-var">kenarC</span>) &gt; <span class="block-input-var">kenarA</span>
+                  </span>
+                </span> ise
+              </div>
+              
+              <div class="c-block-body">
+                <!-- Play sound "onay" -->
+                <div class="block sound-block">
+                  <span class="block-input-var" style="background:#b34db3;">onay</span> sesini başlat
+                </div>
+                <!-- Say "Üçgen oluştu!" -->
+                <div class="block looks-block">
+                  <span class="block-input-val" style="color:#6600ff; background: white;">"Üçgen oluştu!"</span> de 
+                  <span class="block-input-val">2</span> saniye
+                </div>
+              </div>
+              
+              <div class="c-block-header" style="border-top: 1px solid rgba(255,255,255,0.05);">
+                değilse
+              </div>
+              
+              <div class="c-block-body">
+                <!-- Play sound "hata" -->
+                <div class="block sound-block">
+                  <span class="block-input-var" style="background:#b34db3;">hata</span> sesini başlat
+                </div>
+                <!-- Say "Üçgen oluşmaz! Sayıları değiştir." -->
+                <div class="block looks-block">
+                  <span class="block-input-val" style="color:#6600ff; background: white;">"Üçgen oluşmaz! Sayıları değiştir."</span> de 
+                  <span class="block-input-val">2</span> saniye
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Middle Column: Stage / Execution Area -->
+    <section class="panel stage-panel">
+      <div class="stage-controls">
+        <button class="stage-btn btn-flag" id="flagBtn" title="Simülasyonu Başlat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </button>
+        <button class="stage-btn btn-stop" id="stopBtn" title="Simülasyonu Durdur">
+          <rect x="4" y="4" width="16" height="16" fill="currentColor" rx="2"></rect>
+        </button>
+        <span class="stage-status-indicator">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Durduruldu</span>
+        </span>
+      </div>
+
+      <div class="stage-viewport">
+        <!-- Canvas for Triangle Visualization -->
+        <canvas id="triangleCanvas" width="480" height="360" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></canvas>
+
+        <!-- Variable Monitors -->
+        <div class="stage-variables">
+          <div class="stage-var-monitor">
+            <span class="stage-var-name">kenarA</span>
+            <span class="stage-var-val" id="valA">0</span>
+          </div>
+          <div class="stage-var-monitor">
+            <span class="stage-var-name">kenarB</span>
+            <span class="stage-var-val" id="valB">0</span>
+          </div>
+          <div class="stage-var-monitor">
+            <span class="stage-var-name">kenarC</span>
+            <span class="stage-var-val" id="valC">0</span>
+          </div>
+        </div>
+
+        <!-- Sprite Wrapper -->
+        <div class="sprite-wrapper" id="pandaWrapper">
+          <!-- Speech bubble -->
+          <div class="speech-bubble" id="speechBubble">Merhaba! Benimle üçgen çizmeye hazır mısın?</div>
+          
+          <!-- Cute Vector Panda SVG -->
+          <svg class="panda-sprite" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ears -->
+            <circle cx="25" cy="25" r="12" fill="#2d3748" />
+            <circle cx="75" cy="25" r="12" fill="#2d3748" />
+            <circle cx="25" cy="25" r="6" fill="#1a202c" />
+            <circle cx="75" cy="25" r="6" fill="#1a202c" />
+            <!-- Arms/Feet Background -->
+            <ellipse cx="20" cy="85" rx="10" ry="15" fill="#2d3748" transform="rotate(-30 20 85)" />
+            <ellipse cx="80" cy="85" rx="10" ry="15" fill="#2d3748" transform="rotate(30 80 85)" />
+            <!-- Body -->
+            <ellipse cx="50" cy="85" rx="35" ry="25" fill="#f7fafc" stroke="#2d3748" stroke-width="3" />
+            <ellipse cx="50" cy="85" rx="20" ry="15" fill="#e2e8f0" />
+            <!-- Head -->
+            <circle cx="50" cy="55" r="35" fill="#f7fafc" stroke="#2d3748" stroke-width="3" />
+            <!-- Eyes patches -->
+            <ellipse cx="38" cy="50" rx="10" ry="12" fill="#2d3748" transform="rotate(-15 38 50)" />
+            <ellipse cx="62" cy="50" rx="10" ry="12" fill="#2d3748" transform="rotate(15 62 50)" />
+            <!-- Eye pupils -->
+            <circle cx="40" cy="48" r="4" fill="#ffffff" />
+            <circle cx="40" cy="48" r="1.5" fill="#000000" />
+            <circle cx="60" cy="48" r="4" fill="#ffffff" />
+            <circle cx="60" cy="48" r="1.5" fill="#000000" />
+            <!-- Nose -->
+            <polygon points="45,62 55,62 50,67" fill="#2d3748" />
+            <!-- Mouth -->
+            <path d="M46,72 Q50,75 54,72" fill="none" stroke="#2d3748" stroke-width="2" stroke-linecap="round" />
+            <!-- Cheeks -->
+            <circle cx="22" cy="62" r="5" fill="#fed7d7" opacity="0.6" />
+            <circle cx="78" cy="62" r="5" fill="#fed7d7" opacity="0.6" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Stage Input Panel (Sensing Ask and Wait) -->
+      <div class="stage-input-bar" id="stageInputBar">
+        <div class="stage-input-label" id="inputQuestion">Hangi kenarı değiştirmek istersin? (A, B, C)</div>
+        <div class="stage-input-wrapper">
+          <input type="text" class="stage-input-field" id="stageInputField" placeholder="Yanıtınızı buraya yazın..." autocomplete="off">
+          <button class="stage-input-submit" id="stageInputSubmit" title="Gönder">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Interactive Debug / Panel -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M3 20v-8c0-2.2 1.8-4 4-4h10c2.2 0 4 1.8 4 4v8M3 4h18"></path></svg>
+          Simülasyon Günlüğü & Kılavuz
+        </span>
+      </div>
+      
+      <div class="panel-body" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div>
+          <h3 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-muted);">SİSTEM AKIŞI</h3>
+          <div class="console-log" id="consoleLog">
+            <div class="log-entry system">[Sistem] Simülatör hazır. Başlatmak için yukarıdaki yeşil bayrağa basın.</div>
+          </div>
+        </div>
+
+        <div style="flex: 1;">
+          <h3 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-muted);">ADIM ADIM KURULUM REHBERİ</h3>
+          <div style="overflow-y: auto; max-height: 280px; padding-right: 0.25rem;">
+            
+            <div class="guide-step">
+              <h4><span>1</span> Değişkenleri Tanımla</h4>
+              <p>Değişkenler kategorisinden "Tüm kuklalar için" seçeneğiyle <strong>kenarA</strong>, <strong>kenarB</strong> ve <strong>kenarC</strong> oluşturun.</p>
+            </div>
+
+            <div class="guide-step">
+              <h4><span>2</span> Pembe Hesap Motoru (Fonksiyon)</h4>
+              <p>Bloklarım sekmesinden <strong>Üçgen_Kontrol</strong> bloğunu oluşturun. Altına <strong>eğer...ise...değilse</strong> ekleyip matematik kuralını kurun: <code>(A+B&gt;C) ve (A+C&gt;B) ve (B+C&gt;A)</code></p>
+            </div>
+
+            <div class="guide-step">
+              <h4><span>3</span> Oyun Başlangıcı</h4>
+              <p><strong>Yeşil bayrağa tıklandığında</strong> bloğunun altına A'yı 5, B'yi 4, C'yi 3 olarak ayarlayacak başlangıç değerlerini takın.</p>
+            </div>
+
+            <div class="guide-step">
+              <h4><span>4</span> Döngü ve Giriş Mekanizması</h4>
+              <p><strong>Sürekli tekrarla</strong> döngüsü içine kullanıcıya soruyu sorun. Girilen yanıta göre (A, B veya C) ilgili değişkenin değerini artırın ve ardından <strong>Üçgen_Kontrol</strong> motorunu tetikleyin.</p>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
