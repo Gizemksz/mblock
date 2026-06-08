@@ -100,7 +100,7 @@ def generate_sb3():
                         "next": "set_b",
                         "parent": "when_green_flag",
                         "inputs": {
-                            "VALUE": [1, [10, "5"]]
+                            "VALUE": [1, [4, "5"]]
                         },
                         "fields": {
                             "VARIABLE": ["kenarA", "var_kenarA"]
@@ -113,7 +113,7 @@ def generate_sb3():
                         "next": "set_c",
                         "parent": "set_a",
                         "inputs": {
-                            "VALUE": [1, [10, "4"]]
+                            "VALUE": [1, [4, "4"]]
                         },
                         "fields": {
                             "VARIABLE": ["kenarB", "var_kenarB"]
@@ -126,7 +126,7 @@ def generate_sb3():
                         "next": "forever_loop",
                         "parent": "set_b",
                         "inputs": {
-                            "VALUE": [1, [10, "3"]]
+                            "VALUE": [1, [4, "3"]]
                         },
                         "fields": {
                             "VARIABLE": ["kenarC", "var_kenarC"]
@@ -173,7 +173,7 @@ def generate_sb3():
                         "next": None,
                         "parent": "if_a",
                         "inputs": {
-                            "OPERAND1": [3, "answer_block_1", [10, ""]],
+                            "OPERAND1": [3, "answer_block_1", [4, ""]],
                             "OPERAND2": [1, [10, "A"]]
                         },
                         "fields": {},
@@ -205,7 +205,7 @@ def generate_sb3():
                         "next": None,
                         "parent": "ask_val_a",
                         "inputs": {
-                            "VALUE": [3, "answer_block_2", [10, "1"]]
+                            "VALUE": [3, "answer_block_2", [4, "1"]]
                         },
                         "fields": {
                             "VARIABLE": ["kenarA", "var_kenarA"]
@@ -239,7 +239,7 @@ def generate_sb3():
                         "next": None,
                         "parent": "if_b",
                         "inputs": {
-                            "OPERAND1": [3, "answer_block_3", [10, ""]],
+                            "OPERAND1": [3, "answer_block_3", [4, ""]],
                             "OPERAND2": [1, [10, "B"]]
                         },
                         "fields": {},
@@ -271,7 +271,7 @@ def generate_sb3():
                         "next": None,
                         "parent": "ask_val_b",
                         "inputs": {
-                            "VALUE": [3, "answer_block_4", [10, "1"]]
+                            "VALUE": [3, "answer_block_4", [4, "1"]]
                         },
                         "fields": {
                             "VARIABLE": ["kenarB", "var_kenarB"]
@@ -305,7 +305,7 @@ def generate_sb3():
                         "next": None,
                         "parent": "if_c",
                         "inputs": {
-                            "OPERAND1": [3, "answer_block_5", [10, ""]],
+                            "OPERAND1": [3, "answer_block_5", [4, ""]],
                             "OPERAND2": [1, [10, "C"]]
                         },
                         "fields": {},
@@ -337,7 +337,7 @@ def generate_sb3():
                         "next": None,
                         "parent": "ask_val_c",
                         "inputs": {
-                            "VALUE": [3, "answer_block_6", [10, "1"]]
+                            "VALUE": [3, "answer_block_6", [4, "1"]]
                         },
                         "fields": {
                             "VARIABLE": ["kenarC", "var_kenarC"]
@@ -422,7 +422,7 @@ def generate_sb3():
                         "next": "if_b_gt",
                         "parent": "pen_clear_block",
                         "inputs": {
-                            "VALUE": [3, "var_a_ref_max", [10, "0"]]
+                            "VALUE": [3, "var_a_ref_max", [4, "0"]]
                         },
                         "fields": {
                             "VARIABLE": ["max_side", "var_max_side"]
@@ -459,8 +459,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "if_b_gt",
                         "inputs": {
-                            "OPERAND1": [3, "var_b_ref_max1", [10, ""]],
-                            "OPERAND2": [3, "var_max_ref1", [10, ""]]
+                            "OPERAND1": [3, "var_b_ref_max1", [4, ""]],
+                            "OPERAND2": [3, "var_max_ref1", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -493,7 +493,7 @@ def generate_sb3():
                         "next": None,
                         "parent": "if_b_gt",
                         "inputs": {
-                            "VALUE": [3, "var_b_ref_max2", [10, "0"]]
+                            "VALUE": [3, "var_b_ref_max2", [4, "0"]]
                         },
                         "fields": {
                             "VARIABLE": ["max_side", "var_max_side"]
@@ -531,8 +531,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "if_c_gt",
                         "inputs": {
-                            "OPERAND1": [3, "var_c_ref_max1", [10, ""]],
-                            "OPERAND2": [3, "var_max_ref2", [10, ""]]
+                            "OPERAND1": [3, "var_c_ref_max1", [4, ""]],
+                            "OPERAND2": [3, "var_max_ref2", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -565,7 +565,7 @@ def generate_sb3():
                         "next": None,
                         "parent": "if_c_gt",
                         "inputs": {
-                            "VALUE": [3, "var_c_ref_max2", [10, "0"]]
+                            "VALUE": [3, "var_c_ref_max2", [4, "0"]]
                         },
                         "fields": {
                             "VARIABLE": ["max_side", "var_max_side"]
@@ -591,7 +591,7 @@ def generate_sb3():
                         "next": "if_else_check",
                         "parent": "if_c_gt",
                         "inputs": {
-                            "VALUE": [3, "div_scale", [10, ""]]
+                            "VALUE": [3, "div_scale", [4, ""]]
                         },
                         "fields": {
                             "VARIABLE": ["scale", "var_scale"]
@@ -604,8 +604,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "set_scale_block",
                         "inputs": {
-                            "NUM1": [1, [10, "150"]],
-                            "NUM2": [3, "var_max_ref3", [10, ""]]
+                            "NUM1": [1, [4, "150"]],
+                            "NUM2": [3, "var_max_ref3", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -655,7 +655,7 @@ def generate_sb3():
                         "next": "go_to_start",
                         "parent": "pen_color_green",
                         "inputs": {
-                            "SIZE": [1, [10, "4"]]
+                            "SIZE": [1, [4, "4"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -666,8 +666,8 @@ def generate_sb3():
                         "next": "point_90",
                         "parent": "pen_size_4",
                         "inputs": {
-                            "X": [1, [10, "-120"]],
-                            "Y": [1, [10, "-50"]]
+                            "X": [1, [4, "-120"]],
+                            "Y": [1, [4, "-50"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -678,14 +678,14 @@ def generate_sb3():
                         "next": "pen_down_succ",
                         "parent": "go_to_start",
                         "inputs": {
-                            "DIRECTION": [1, [10, "90"]]
+                            "DIRECTION": [1, [4, "90"]]
                         },
                         "fields": {},
                         "shadow": False,
                         "topLevel": False
                     },
                     "pen_down_succ": {
-                        "opcode": "pen_pendown",
+                        "opcode": "pen_penDown",
                         "next": "move_c_succ",
                         "parent": "point_90",
                         "inputs": {},
@@ -698,7 +698,7 @@ def generate_sb3():
                         "next": "set_temp1_block",
                         "parent": "pen_down_succ",
                         "inputs": {
-                            "STEPS": [3, "mul_c_scale", [10, ""]]
+                            "STEPS": [3, "mul_c_scale", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -709,8 +709,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "move_c_succ",
                         "inputs": {
-                            "NUM1": [3, "var_c_ref_mul", [10, ""]],
-                            "NUM2": [3, "var_scale_ref_mul1", [10, ""]]
+                            "NUM1": [3, "var_c_ref_mul", [4, ""]],
+                            "NUM2": [3, "var_scale_ref_mul1", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -745,7 +745,7 @@ def generate_sb3():
                         "next": "set_angle_B_block",
                         "parent": "move_c_succ",
                         "inputs": {
-                            "VALUE": [3, "math_div_temp1", [10, ""]]
+                            "VALUE": [3, "math_div_temp1", [4, ""]]
                         },
                         "fields": {
                             "VARIABLE": ["temp1", "var_temp1"]
@@ -758,8 +758,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "set_temp1_block",
                         "inputs": {
-                            "NUM1": [3, "math_num_temp1", [10, ""]],
-                            "NUM2": [3, "math_den_temp1", [10, ""]]
+                            "NUM1": [3, "math_num_temp1", [4, ""]],
+                            "NUM2": [3, "math_den_temp1", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -770,8 +770,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "math_div_temp1",
                         "inputs": {
-                            "NUM1": [3, "math_add_ac", [10, ""]],
-                            "NUM2": [3, "math_bb", [10, ""]]
+                            "NUM1": [3, "math_add_ac", [4, ""]],
+                            "NUM2": [3, "math_bb", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -782,8 +782,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "math_num_temp1",
                         "inputs": {
-                            "NUM1": [3, "math_aa", [10, ""]],
-                            "NUM2": [3, "math_cc", [10, ""]]
+                            "NUM1": [3, "math_aa", [4, ""]],
+                            "NUM2": [3, "math_cc", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -794,8 +794,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "math_add_ac",
                         "inputs": {
-                            "NUM1": [3, "var_a_ref_math1", [10, ""]],
-                            "NUM2": [3, "var_a_ref_math2", [10, ""]]
+                            "NUM1": [3, "var_a_ref_math1", [4, ""]],
+                            "NUM2": [3, "var_a_ref_math2", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -828,8 +828,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "math_add_ac",
                         "inputs": {
-                            "NUM1": [3, "var_c_ref_math1", [10, ""]],
-                            "NUM2": [3, "var_c_ref_math2", [10, ""]]
+                            "NUM1": [3, "var_c_ref_math1", [4, ""]],
+                            "NUM2": [3, "var_c_ref_math2", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -862,8 +862,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "math_num_temp1",
                         "inputs": {
-                            "NUM1": [3, "var_b_ref_math1", [10, ""]],
-                            "NUM2": [3, "var_b_ref_math2", [10, ""]]
+                            "NUM1": [3, "var_b_ref_math1", [4, ""]],
+                            "NUM2": [3, "var_b_ref_math2", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -898,8 +898,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "math_div_temp1",
                         "inputs": {
-                            "NUM1": [1, [10, "2"]],
-                            "NUM2": [3, "math_ac_mult", [10, ""]]
+                            "NUM1": [1, [4, "2"]],
+                            "NUM2": [3, "math_ac_mult", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -910,8 +910,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "math_den_temp1",
                         "inputs": {
-                            "NUM1": [3, "var_a_ref_math3", [10, ""]],
-                            "NUM2": [3, "var_c_ref_math3", [10, ""]]
+                            "NUM1": [3, "var_a_ref_math3", [4, ""]],
+                            "NUM2": [3, "var_c_ref_math3", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -946,7 +946,7 @@ def generate_sb3():
                         "next": "turn_left_b",
                         "parent": "set_temp1_block",
                         "inputs": {
-                            "VALUE": [3, "sub_angle_B", [10, ""]]
+                            "VALUE": [3, "sub_angle_B", [4, ""]]
                         },
                         "fields": {
                             "VARIABLE": ["angle_B", "var_angle_B"]
@@ -959,8 +959,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "set_angle_B_block",
                         "inputs": {
-                            "NUM1": [1, [10, "180"]],
-                            "NUM2": [3, "acos_temp1", [10, ""]]
+                            "NUM1": [1, [4, "180"]],
+                            "NUM2": [3, "acos_temp1", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -971,7 +971,7 @@ def generate_sb3():
                         "next": None,
                         "parent": "sub_angle_B",
                         "inputs": {
-                            "NUM": [3, "var_temp1_ref", [10, ""]]
+                            "NUM": [3, "var_temp1_ref", [4, ""]]
                         },
                         "fields": {
                             "OPERATOR": ["acos", None]
@@ -997,7 +997,7 @@ def generate_sb3():
                         "next": "move_a_succ",
                         "parent": "set_angle_B_block",
                         "inputs": {
-                            "DEGREES": [3, "var_angle_B_ref", [10, "15"]]
+                            "DEGREES": [3, "var_angle_B_ref", [4, "15"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1021,7 +1021,7 @@ def generate_sb3():
                         "next": "go_to_start_end",
                         "parent": "turn_left_b",
                         "inputs": {
-                            "STEPS": [3, "mul_a_scale", [10, ""]]
+                            "STEPS": [3, "mul_a_scale", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1032,8 +1032,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "move_a_succ",
                         "inputs": {
-                            "NUM1": [3, "var_a_ref_mul", [10, ""]],
-                            "NUM2": [3, "var_scale_ref_mul2", [10, ""]]
+                            "NUM1": [3, "var_a_ref_mul", [4, ""]],
+                            "NUM2": [3, "var_scale_ref_mul2", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1068,15 +1068,15 @@ def generate_sb3():
                         "next": "pen_up_succ",
                         "parent": "move_a_succ",
                         "inputs": {
-                            "X": [1, [10, "-120"]],
-                            "Y": [1, [10, "-50"]]
+                            "X": [1, [4, "-120"]],
+                            "Y": [1, [4, "-50"]]
                         },
                         "fields": {},
                         "shadow": False,
                         "topLevel": False
                     },
                     "pen_up_succ": {
-                        "opcode": "pen_penup",
+                        "opcode": "pen_penUp",
                         "next": "go_to_home_succ",
                         "parent": "go_to_start_end",
                         "inputs": {},
@@ -1089,8 +1089,8 @@ def generate_sb3():
                         "next": "point_90_succ",
                         "parent": "pen_up_succ",
                         "inputs": {
-                            "X": [1, [10, "120"]],
-                            "Y": [1, [10, "-50"]]
+                            "X": [1, [4, "120"]],
+                            "Y": [1, [4, "-50"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1101,7 +1101,7 @@ def generate_sb3():
                         "next": "say_yes", # Skip sound block
                         "parent": "go_to_home_succ",
                         "inputs": {
-                            "DIRECTION": [1, [10, "90"]]
+                            "DIRECTION": [1, [4, "90"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1113,7 +1113,7 @@ def generate_sb3():
                         "parent": "point_90_succ",
                         "inputs": {
                             "MESSAGE": [1, [10, "Üçgen oluştu!"]],
-                            "SECS": [1, [10, "2"]]
+                            "SECS": [1, [4, "2"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1137,7 +1137,7 @@ def generate_sb3():
                         "next": "go_to_start_fail",
                         "parent": "pen_color_red",
                         "inputs": {
-                            "SIZE": [1, [10, "4"]]
+                            "SIZE": [1, [4, "4"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1148,8 +1148,8 @@ def generate_sb3():
                         "next": "point_90_fail",
                         "parent": "pen_size_4_fail",
                         "inputs": {
-                            "X": [1, [10, "-120"]],
-                            "Y": [1, [10, "-50"]]
+                            "X": [1, [4, "-120"]],
+                            "Y": [1, [4, "-50"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1160,14 +1160,14 @@ def generate_sb3():
                         "next": "pen_down_fail",
                         "parent": "go_to_start_fail",
                         "inputs": {
-                            "DIRECTION": [1, [10, "90"]]
+                            "DIRECTION": [1, [4, "90"]]
                         },
                         "fields": {},
                         "shadow": False,
                         "topLevel": False
                     },
                     "pen_down_fail": {
-                        "opcode": "pen_pendown",
+                        "opcode": "pen_penDown",
                         "next": "move_c_fail",
                         "parent": "point_90_fail",
                         "inputs": {},
@@ -1180,7 +1180,7 @@ def generate_sb3():
                         "next": "pen_up_fail",
                         "parent": "pen_down_fail",
                         "inputs": {
-                            "STEPS": [3, "mul_c_scale_fail", [10, ""]]
+                            "STEPS": [3, "mul_c_scale_fail", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1191,8 +1191,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "move_c_fail",
                         "inputs": {
-                            "NUM1": [3, "var_c_ref_mul_fail", [10, ""]],
-                            "NUM2": [3, "var_scale_ref_mul_fail", [10, ""]]
+                            "NUM1": [3, "var_c_ref_mul_fail", [4, ""]],
+                            "NUM2": [3, "var_scale_ref_mul_fail", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1221,7 +1221,7 @@ def generate_sb3():
                         "topLevel": False
                     },
                     "pen_up_fail": {
-                        "opcode": "pen_penup",
+                        "opcode": "pen_penUp",
                         "next": "go_to_start_left",
                         "parent": "move_c_fail",
                         "inputs": {},
@@ -1236,8 +1236,8 @@ def generate_sb3():
                         "next": "point_90_left",
                         "parent": "pen_up_fail",
                         "inputs": {
-                            "X": [1, [10, "-120"]],
-                            "Y": [1, [10, "-50"]]
+                            "X": [1, [4, "-120"]],
+                            "Y": [1, [4, "-50"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1248,7 +1248,7 @@ def generate_sb3():
                         "next": "turn_left_20",
                         "parent": "go_to_start_left",
                         "inputs": {
-                            "DIRECTION": [1, [10, "90"]]
+                            "DIRECTION": [1, [4, "90"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1259,7 +1259,7 @@ def generate_sb3():
                         "next": "pen_color_orange_left",
                         "parent": "point_90_left",
                         "inputs": {
-                            "DEGREES": [1, [10, "20"]]
+                            "DEGREES": [1, [4, "20"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1277,7 +1277,7 @@ def generate_sb3():
                         "topLevel": False
                     },
                     "pen_down_left": {
-                        "opcode": "pen_pendown",
+                        "opcode": "pen_penDown",
                         "next": "move_b_left",
                         "parent": "pen_color_orange_left",
                         "inputs": {},
@@ -1290,7 +1290,7 @@ def generate_sb3():
                         "next": "pen_up_left",
                         "parent": "pen_down_left",
                         "inputs": {
-                            "STEPS": [3, "mul_b_scale_fail", [10, ""]]
+                            "STEPS": [3, "mul_b_scale_fail", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1301,8 +1301,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "move_b_left",
                         "inputs": {
-                            "NUM1": [3, "var_b_ref_mul_fail", [10, ""]],
-                            "NUM2": [3, "var_scale_ref_mul_fail3", [10, ""]]
+                            "NUM1": [3, "var_b_ref_mul_fail", [4, ""]],
+                            "NUM2": [3, "var_scale_ref_mul_fail3", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1331,7 +1331,7 @@ def generate_sb3():
                         "topLevel": False
                     },
                     "pen_up_left": {
-                        "opcode": "pen_penup",
+                        "opcode": "pen_penUp",
                         "next": "set_end_x_block",
                         "parent": "move_b_left",
                         "inputs": {},
@@ -1346,7 +1346,7 @@ def generate_sb3():
                         "next": "go_to_end_right",
                         "parent": "pen_up_left",
                         "inputs": {
-                            "VALUE": [3, "add_start_c", [10, ""]]
+                            "VALUE": [3, "add_start_c", [4, ""]]
                         },
                         "fields": {
                             "VARIABLE": ["end_x", "var_end_x"]
@@ -1359,8 +1359,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "set_end_x_block",
                         "inputs": {
-                            "NUM1": [1, [10, "-120"]],
-                            "NUM2": [3, "mul_c_scale_fail2", [10, ""]]
+                            "NUM1": [1, [4, "-120"]],
+                            "NUM2": [3, "mul_c_scale_fail2", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1371,8 +1371,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "add_start_c",
                         "inputs": {
-                            "NUM1": [3, "var_c_ref_mul_fail2", [10, ""]],
-                            "NUM2": [3, "var_scale_ref_mul_fail4", [10, ""]]
+                            "NUM1": [3, "var_c_ref_mul_fail2", [4, ""]],
+                            "NUM2": [3, "var_scale_ref_mul_fail4", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1406,8 +1406,8 @@ def generate_sb3():
                         "next": "point_90_right",
                         "parent": "set_end_x_block",
                         "inputs": {
-                            "X": [3, "var_end_x_ref", [10, "0"]],
-                            "Y": [1, [10, "-50"]]
+                            "X": [3, "var_end_x_ref", [4, "0"]],
+                            "Y": [1, [4, "-50"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1429,7 +1429,7 @@ def generate_sb3():
                         "next": "turn_left_160",
                         "parent": "go_to_end_right",
                         "inputs": {
-                            "DIRECTION": [1, [10, "90"]]
+                            "DIRECTION": [1, [4, "90"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1440,14 +1440,14 @@ def generate_sb3():
                         "next": "pen_down_right",
                         "parent": "point_90_right",
                         "inputs": {
-                            "DEGREES": [1, [10, "160"]]
+                            "DEGREES": [1, [4, "160"]]
                         },
                         "fields": {},
                         "shadow": False,
                         "topLevel": False
                     },
                     "pen_down_right": {
-                        "opcode": "pen_pendown",
+                        "opcode": "pen_penDown",
                         "next": "move_a_right",
                         "parent": "turn_left_160",
                         "inputs": {},
@@ -1460,7 +1460,7 @@ def generate_sb3():
                         "next": "pen_up_right",
                         "parent": "pen_down_right",
                         "inputs": {
-                            "STEPS": [3, "mul_a_scale_fail3", [10, ""]]
+                            "STEPS": [3, "mul_a_scale_fail3", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1471,8 +1471,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "move_a_right",
                         "inputs": {
-                            "NUM1": [3, "var_a_ref_mul_fail3", [10, ""]],
-                            "NUM2": [3, "var_scale_ref_mul_fail5", [10, ""]]
+                            "NUM1": [3, "var_a_ref_mul_fail3", [4, ""]],
+                            "NUM2": [3, "var_scale_ref_mul_fail5", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1501,7 +1501,7 @@ def generate_sb3():
                         "topLevel": False
                     },
                     "pen_up_right": {
-                        "opcode": "pen_penup",
+                        "opcode": "pen_penUp",
                         "next": "go_to_home_fail",
                         "parent": "move_a_right",
                         "inputs": {},
@@ -1516,8 +1516,8 @@ def generate_sb3():
                         "next": "point_90_home_fail",
                         "parent": "pen_up_right",
                         "inputs": {
-                            "X": [1, [10, "120"]],
-                            "Y": [1, [10, "-50"]]
+                            "X": [1, [4, "120"]],
+                            "Y": [1, [4, "-50"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1528,7 +1528,7 @@ def generate_sb3():
                         "next": "say_no", # Skip sound block
                         "parent": "go_to_home_fail",
                         "inputs": {
-                            "DIRECTION": [1, [10, "90"]]
+                            "DIRECTION": [1, [4, "90"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1540,7 +1540,7 @@ def generate_sb3():
                         "parent": "point_90_home_fail",
                         "inputs": {
                             "MESSAGE": [1, [10, "Üçgen oluşmaz! Sayıları değiştir."]],
-                            "SECS": [1, [10, "2"]]
+                            "SECS": [1, [4, "2"]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1577,8 +1577,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "and_1",
                         "inputs": {
-                            "OPERAND1": [3, "add_ab", [10, ""]],
-                            "OPERAND2": [3, "var_c_ref", [10, ""]]
+                            "OPERAND1": [3, "add_ab", [4, ""]],
+                            "OPERAND2": [3, "var_c_ref", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1589,8 +1589,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "cond_1",
                         "inputs": {
-                            "NUM1": [3, "var_a_ref1", [10, ""]],
-                            "NUM2": [3, "var_b_ref1", [10, ""]]
+                            "NUM1": [3, "var_a_ref1", [4, ""]],
+                            "NUM2": [3, "var_b_ref1", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1634,8 +1634,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "and_1",
                         "inputs": {
-                            "OPERAND1": [3, "add_ac", [10, ""]],
-                            "OPERAND2": [3, "var_b_ref2", [10, ""]]
+                            "OPERAND1": [3, "add_ac", [4, ""]],
+                            "OPERAND2": [3, "var_b_ref2", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1646,8 +1646,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "cond_2",
                         "inputs": {
-                            "NUM1": [3, "var_a_ref2", [10, ""]],
-                            "NUM2": [3, "var_c_ref2", [10, ""]]
+                            "NUM1": [3, "var_a_ref2", [4, ""]],
+                            "NUM2": [3, "var_c_ref2", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1691,8 +1691,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "and_all",
                         "inputs": {
-                            "OPERAND1": [3, "add_bc", [10, ""]],
-                            "OPERAND2": [3, "var_a_ref3", [10, ""]]
+                            "OPERAND1": [3, "add_bc", [4, ""]],
+                            "OPERAND2": [3, "var_a_ref3", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
@@ -1703,8 +1703,8 @@ def generate_sb3():
                         "next": None,
                         "parent": "cond_3",
                         "inputs": {
-                            "NUM1": [3, "var_b_ref3", [10, ""]],
-                            "NUM2": [3, "var_c_ref3", [10, ""]]
+                            "NUM1": [3, "var_b_ref3", [4, ""]],
+                            "NUM2": [3, "var_c_ref3", [4, ""]]
                         },
                         "fields": {},
                         "shadow": False,
